@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Dima Boichuk: музыка, каверы, видео, сцена, свет, звук и творчество во имя мира и взаимопомощи." />
+  <title>Dima Boichuk | Music • Video • Peace</title>
+  <style>
+    :root {
+      --bg: #090b10;
+      --bg2: #11141c;
+      --card: rgba(255,255,255,0.075);
+      --text: #f7f4ef;
+      --muted: #c9c3ba;
+      --accent: #f7c873;
+      --accent2: #8fd3ff;
+      --line: rgba(255,255,255,0.16);
+      --shadow: 0 24px 80px rgba(0,0,0,0.42);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 5%, rgba(143,211,255,0.18), transparent 30%),
+        radial-gradient(circle at 80% 0%, rgba(247,200,115,0.14), transparent 34%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      line-height: 1.65;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(9,11,16,0.74);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-weight: 900;
+      letter-spacing: .4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .hero {
+      min-height: calc(100vh - 74px);
+      display: grid;
+      grid-template-columns: 1.02fr .98fr;
+      gap: 42px;
+      align-items: center;
+      padding: 64px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.06);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(44px, 7vw, 92px);
+      line-height: .9;
+      letter-spacing: -3px;
+      margin: 0 0 24px;
+    }
+
+    .gradient {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      font-size: clamp(18px, 2vw, 22px);
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 13px 18px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.07);
+      color: var(--text);
+      font-weight: 800;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.12);
+    }
+
+    .btn.primary {
+      border: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color: #10131a;
+    }
+
+    .hero-photo {
+      position: relative;
+      min-height: 640px;
+      border-radius: 34px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      background: #222;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      min-height: 640px;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 45%, rgba(0,0,0,.56));
+    }
+
+    .photo-caption {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 22px;
+      z-index: 2;
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    section {
+      padding: 84px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      font-size: clamp(32px, 4.8vw, 58px);
+      line-height: 1;
+      letter-spacing: -2px;
+      margin: 0 0 22px;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: .75fr 1fr;
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+
+    .muted { color: var(--muted); }
+
+    .split {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 16px 60px rgba(0,0,0,.18);
+    }
+
+    .panel img {
+      border-radius: 24px;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px;
+      min-height: 210px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    .tag {
+      display: inline-flex;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      margin: 4px 4px 0 0;
+    }
+
+    .feature {
+      min-height: 420px;
+      border-radius: 32px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      background: #222;
+    }
+
+    .feature img {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      object-fit: cover;
+    }
+
+    .feature-text {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 28px;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,.72));
+    }
+
+    .quote {
+      font-size: clamp(26px, 4vw, 48px);
+      line-height: 1.12;
+      letter-spacing: -1px;
+      margin: 0;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .gallery-item {
+      margin: 0;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      transition: transform .35s ease;
+    }
+
+    .gallery-item:hover img { transform: scale(1.05); }
+
+    figcaption {
+      color: var(--muted);
+      padding: 12px 14px 14px;
+      font-size: 14px;
+    }
+
+    .video-placeholder {
+      border: 1px dashed rgba(255,255,255,.32);
+      border-radius: 28px;
+      padding: 36px;
+      background: rgba(255,255,255,.045);
+    }
+
+    footer {
+      padding: 44px 0 70px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 900px) {
+      header { position: static; }
+      .hero, .split, .section-head {
+        grid-template-columns: 1fr;
+      }
+      .hero-photo, .hero-photo img {
+        min-height: 520px;
+      }
+      .cards, .gallery {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .cards, .gallery {
+        grid-template-columns: 1fr;
+      }
+      h1 { letter-spacing: -2px; }
+      .hero-photo, .hero-photo img {
+        min-height: 420px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#" class="logo">Dima Boichuk</a>
+        <div class="nav-links">
+          <a href="#story">История</a>
+          <a href="#music">Музыка</a>
+          <a href="#mission">Миссия</a>
+          <a href="#gallery">Галерея</a>
+          <a href="#contact">Контакты</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container hero">
+      <div>
+        <div class="eyebrow">🎤 Музыка • 🎬 Видео • 💡 Свет • 🌍 Мир</div>
+        <h1>Я творю голосом, кадром и <span class="gradient">живым сердцем</span>.</h1>
+        <p class="lead">
+          Привет, я Дима. Я пою каверы, снимаю видео, люблю сцену, звук, свет и истории людей.
+          Я верю, что музыка способна объединять, поддерживать и делать эту вселенную немного добрее.
+        </p>
+        <div class="buttons">
+          <a class="btn primary" href="#music">Смотреть музыку</a>
+          <a class="btn" href="#contact">Связаться</a>
+        </div>
+      </div>
+
+      <div class="hero-photo">
+        <img src="assets/hero-smile-guitar.jpg" alt="Dima Boichuk с гитарой">
+        <div class="photo-caption">Music • Video • Peace • Charity</div>
+      </div>
+    </div>
+
+    <section id="story">
+      <div class="container split">
+        <div class="panel">
+          <img src="assets/forest-portrait.jpg" alt="Портрет Димы с гитарой">
+        </div>
+        <div>
+          <h2>Моя история</h2>
+          <p class="lead">
+            Я из Украины, сейчас живу в Нидерландах. У меня есть опыт работы руками,
+            но сердце всё сильнее зовёт к творчеству: пению, видео, сцене, свету и звуку.
+          </p>
+          <p class="muted">
+            Мне важно делать не просто контент, а атмосферу: чтобы человек услышал песню,
+            увидел кадр и почувствовал правду, надежду и желание жить теплее к другим.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="music">
+      <div class="container">
+        <div class="section-head">
+          <h2>Музыка и проекты</h2>
+          <p class="lead">
+            Каверы, живые выступления, видеоистории, сцена и будущие благотворительные проекты.
+          </p>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <h3>🎤 Вокал и каверы</h3>
+            <p class="muted">Песни, в которых есть свобода, боль, надежда, любовь и выбор себя.</p>
+            <span class="tag">YouTube</span><span class="tag">Instagram</span>
+          </div>
+          <div class="card">
+            <h3>🎬 Видео</h3>
+            <p class="muted">Кадры о дороге, людях, жизни в разных странах и поиске своего места.</p>
+            <span class="tag">Camera</span><span class="tag">Drone</span>
+          </div>
+          <div class="card">
+            <h3>💡 Свет и звук</h3>
+            <p class="muted">Хочу развиваться в мероприятиях, сцене, концертах и живой атмосфере.</p>
+            <span class="tag">Stage</span><span class="tag">Audio</span>
+          </div>
+          <div class="card">
+            <h3>❤️ Творчество ради мира</h3>
+            <p class="muted">Мечта создавать проекты, которые помогают людям и поддерживают благотворительность.</p>
+            <span class="tag">Peace</span><span class="tag">Charity</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mission">
+      <div class="container">
+        <div class="feature">
+          <img src="assets/beach-guitar.jpg" alt="Дима с гитарой у моря">
+          <div class="feature-text">
+            <p class="quote">
+              «Я хочу творить во имя мира, взаимопомощи и благотворительности, чтобы музыка была не только звуком, но и поступком».
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <h2>Галерея</h2>
+          <p class="lead">
+            Несколько кадров из моей музыкальной дороги: лес, море, улица, сцена и гитара рядом.
+          </p>
+        </div>
+        <div class="gallery">
+        <figure class="gallery-item">
+          <img src="assets/hero-smile-guitar-thumb.jpg" alt="Улыбка и гитара">
+          <figcaption>Улыбка и гитара</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="assets/forest-portrait-thumb.jpg" alt="Портрет с гитарой">
+          <figcaption>Портрет с гитарой</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="assets/beach-guitar-thumb.jpg" alt="Гитара у моря">
+          <figcaption>Гитара у моря</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="assets/electric-performance-thumb.jpg" alt="Электрогитара и микрофон">
+          <figcaption>Электрогитара и микрофон</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="assets/guitar-back-thumb.jpg" alt="Гитара за плечами">
+          <figcaption>Гитара за плечами</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="assets/bw-forest-thumb.jpg" alt="Чёрно-белая музыка">
+          <figcaption>Чёрно-белая музыка</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="assets/donetsk-hills-thumb.jpg" alt="Гитара и родные просторы">
+          <figcaption>Гитара и родные просторы</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="assets/stadium-snow-thumb.jpg" alt="Музыка в дороге">
+          <figcaption>Музыка в дороге</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="assets/dream-poster-thumb.jpg" alt="Мечта и движение">
+          <figcaption>Мечта и движение</figcaption>
+        </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="videos">
+      <div class="container">
+        <div class="video-placeholder">
+          <h2>Видео скоро появятся</h2>
+          <p class="lead">
+            Для быстрой версии сайта я убрал тяжёлые видеофайлы. Лучше загрузить лучшие ролики на YouTube,
+            а потом вставить их сюда встроенным плеером. Так сайт будет лёгким и быстрым.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container split">
+        <div>
+          <h2>Давай создавать что-то живое</h2>
+          <p class="lead">
+            Я открыт к выступлениям, творческим проектам, съёмкам, сцене, свету, звуку и идеям,
+            где музыка может стать частью доброго дела.
+          </p>
+          <div class="buttons">
+            <a class="btn primary" href="mailto:perfect8778@gmail.com">Написать мне</a>
+            <a class="btn" href="#gallery">Посмотреть галерею</a>
+          </div>
+        </div>
+        <div class="panel">
+          <img src="assets/electric-performance.jpg" alt="Дима с электрогитарой и микрофоном">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Dima Boichuk. Первый сайт, созданный при помощи ИИ и вайб-кодинга.
+    </div>
+  </footer>
+</body>
+</html>
